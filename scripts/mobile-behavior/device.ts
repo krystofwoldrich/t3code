@@ -28,6 +28,7 @@ const InspectorTargets = Schema.Array(
 
 export class DeviceError extends Schema.TaggedError<DeviceError>()("DeviceError", {
   message: Schema.String,
+  cause: Schema.optional(Schema.Defect()),
 }) {}
 
 export const APP_ID = `${MOBILE_APP_IDENTITY.bundleIdentifier}.dev`;
