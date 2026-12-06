@@ -10,9 +10,9 @@ using [ios.yml](../../apps/mobile/.eas/workflows/ios.yml):
 
 - `development-simulator`: **T3 Code KW Dev**, `com.krystofwoldrich.t3code.dev`.
   Install it on an iPhone or iPad simulator and connect it to Metro.
-- `internal`: **T3 Code KW**, `com.krystofwoldrich.t3code`.
-  Install the standalone IPA through its Expo build page on a registered physical iPhone or iPad.
-  It includes the JavaScript bundle and runs without Metro.
+- `kw-testflight`: **T3 Code KW**, `com.krystofwoldrich.t3code`.
+  After Apple processes the build, members of the **KW Internal** group can install it
+  through TestFlight on iPhone or iPad. It includes the JavaScript bundle and runs without Metro.
 
 Both support iPad multitasking and landscape layouts. The minimum iOS/iPadOS version is 18.
 Connect directly to a T3 server over the local network or Tailscale; T3 Connect sign-in is disabled.
@@ -29,10 +29,10 @@ To queue builds manually, run these from `apps/mobile` with EAS CLI 27.9.0 or ne
 
 ```sh
 eas build --platform ios --profile development-simulator
-eas build --platform ios --profile internal
+eas build --platform ios --profile kw-testflight --auto-submit
 ```
 
-To run both builds together, use `eas workflow:run ios.yml` from `apps/mobile`.
+To run the builds and TestFlight upload together, use `eas workflow:run ios.yml` from `apps/mobile`.
 
 Use the `development` profile for a physical-device development client if needed. It requires
 its own provisioning profiles for the `.dev` app and extension identifiers.
@@ -41,14 +41,9 @@ its own provisioning profiles for the `.dev` app and extension identifiers.
 
 Expo's GitHub app connects `krystofwoldrich/t3code` to the KW project with the base directory
 `apps/mobile`. Expo Workflows runs the builds directly; no GitHub Actions secret is needed.
-EAS stores the distribution certificate and separate ad hoc provisioning profiles for the app,
-share extension, and widgets. No Apple password or private signing material belongs in Git.
-
-When adding a device, run `eas device:create`, select this Apple team, and import it from the
-Developer Portal or follow the registration URL on the device. Then run an interactive
-`eas credentials:configure-build --platform ios --profile internal` to refresh all targets'
-profiles before triggering another build. Registering a device in Apple alone does not add it
-to Expo's device list or an existing IPA.
+EAS stores the distribution certificate, App Store provisioning profiles for the app, share
+extension and widgets, and the submission key for [T3 Code KW in App Store Connect](https://appstoreconnect.apple.com/apps/6843645422/testflight/ios).
+The **KW Internal** group automatically receives new builds. Manage tester access in that group.
 
 ## Fork icon
 

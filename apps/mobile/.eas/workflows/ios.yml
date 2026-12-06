@@ -13,10 +13,20 @@ jobs:
       platform: ios
       profile: development-simulator
 
-  internal:
-    name: Internal iOS distribution
+  store_build:
+    name: Build T3 Code KW for TestFlight
     type: build
     environment: preview
     params:
       platform: ios
-      profile: internal
+      profile: kw-testflight
+
+  testflight:
+    name: Distribute to internal TestFlight testers
+    needs: [store_build]
+    type: testflight
+    environment: preview
+    params:
+      build_id: ${{ needs.store_build.outputs.build_id }}
+      profile: kw-testflight
+      submit_beta_review: false

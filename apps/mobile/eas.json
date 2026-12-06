@@ -84,6 +84,10 @@
         "image": "macos-tahoe-26.6-xcode-27.1"
       }
     },
+    "kw-testflight": {
+      "extends": "internal",
+      "distribution": "store"
+    },
     "internal": {
       "extends": "production",
       "environment": "preview",
@@ -94,6 +98,14 @@
       },
       "ios": {
         "simulator": false
+      }
+    }
+  },
+  "submit": {
+    "kw-testflight": {
+      "ios": {
+        "ascAppId": "6843645422",
+        "bundleIdentifier": "com.krystofwoldrich.t3code"
       }
     }
   }
