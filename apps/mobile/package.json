@@ -50,7 +50,6 @@
     "generate:nitro": "cd modules/t3-highlights && nitrogen",
     "eas-build-on-success": "node scripts/upload-sourcemaps.mts build",
     "test": "vp test run --project unit --project react",
-    "typecheck": "effect-tsgo tsrs --noEmit",
     "eas:ios:simulator": "eas build --profile development-simulator -p ios",
     "eas:ios:internal": "eas build --profile internal -p ios"
   },
