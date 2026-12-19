@@ -143,13 +143,16 @@ describe("takeCachedAndroidNotificationPath", () => {
     return linking;
   }
 
-  it("opens a notification tap that arrived before navigation was ready, once", () => {
-    const linking = cachedLinking("t3code-preview://threads/env-1/thread-1");
+  it.each(["t3code-preview", "t3code-kw", "t3code-kw-dev", "t3code-kw-preview"])(
+    "opens a notification tap for %s that arrived before navigation was ready, once",
+    (scheme) => {
+      const linking = cachedLinking(`${scheme}://threads/env-1/thread-1`);
 
-    expect(takeCachedAndroidNotificationPath(linking)).toBe("/threads/env-1/thread-1");
-    expect(takeCachedAndroidNotificationPath(linking)).toBeUndefined();
-    expect(linking.clearInitialURL).toHaveBeenCalledTimes(1);
-  });
+      expect(takeCachedAndroidNotificationPath(linking)).toBe("/threads/env-1/thread-1");
+      expect(takeCachedAndroidNotificationPath(linking)).toBeUndefined();
+      expect(linking.clearInitialURL).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it("leaves other cached links and a newer cached tap alone", () => {
     const other = cachedLinking("t3code://pair?pairingUrl=x");
